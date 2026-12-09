@@ -1,0 +1,500 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --orange: #f56b16;
+    --red: #f43f46;
+    --ink: #172033;
+    --muted: #737b89;
+    --cream: #fff9ed;
+    --line: #ece8df
+}
+
+* {
+    box-sizing: border-box
+}
+
+body {
+    margin: 0;
+    background: var(--cream);
+    font-family: Inter, Arial, sans-serif;
+    color: var(--ink)
+}
+
+header {
+    height: 82px;
+    background: #fff;
+    border-bottom: 1px solid #eee7da;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 max(5vw, 24px);
+    position: sticky;
+    top: 0;
+    z-index: 5
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px
+}
+
+.logo {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ff8a00, #f04426);
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font-size: 23px;
+    box-shadow: 0 5px 14px #f56b1633
+}
+
+.brand h1 {
+    font-size: 21px;
+    margin: 0 0 3px;
+    font-weight: 800
+}
+
+.brand p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px
+}
+
+.header-actions {
+    display: flex;
+    gap: 10px
+}
+
+.icon-btn {
+    border: 0;
+    background: transparent;
+    color: #596273;
+    font-size: 21px;
+    padding: 9px;
+    cursor: pointer;
+    border-radius: 10px
+}
+
+.icon-btn:hover {
+    background: #fff1df;
+    color: var(--orange)
+}
+
+main {
+    max-width: 1190px;
+    margin: 30px auto;
+    padding: 0 22px
+}
+
+.recipe-card {
+    background: #fff;
+    border-radius: 22px;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 40% 60%;
+    min-height: 690px;
+    box-shadow: 0 10px 35px #5b40200d;
+    border: 1px solid #f1e9dc
+}
+
+.photo-panel {
+    position: relative;
+    min-height: 690px;
+    background: #ead7bd
+}
+
+.photo-panel img {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+    object-fit: cover
+}
+
+.rating {
+    position: absolute;
+    top: 22px;
+    left: 22px;
+    background: #fff;
+    border-radius: 30px;
+    padding: 10px 15px;
+    font-size: 14px;
+    box-shadow: 0 3px 12px #0002
+}
+
+.rating b {
+    color: #f5b400;
+    margin-right: 6px
+}
+
+.stats {
+    position: absolute;
+    bottom: 18px;
+    left: 18px;
+    right: 18px;
+    background: #fffffff0;
+    backdrop-filter: blur(8px);
+    border-radius: 18px;
+    padding: 17px 10px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    text-align: center
+}
+
+.stat-icon {
+    font-size: 20px;
+    color: var(--orange)
+}
+
+.stat-label {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    margin: 5px 0
+}
+
+.stat strong {
+    font-size: 14px
+}
+
+.details {
+    padding: 34px 38px 28px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column
+}
+
+.tags {
+    display: flex;
+    gap: 9px
+}
+
+.tag {
+    font-size: 11px;
+    font-weight: 700;
+    border-radius: 20px;
+    padding: 6px 12px;
+    background: #dcfce9;
+    color: #16834a
+}
+
+.tag.blue {
+    background: #e0edff;
+    color: #2563bd
+}
+
+.title-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    align-items: flex-start;
+    margin-top: 13px
+}
+
+.title-row h2 {
+    font-size: 34px;
+    line-height: 1.15;
+    margin: 0 0 8px;
+    letter-spacing: -1px
+}
+
+.description {
+    color: #687181;
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.5
+}
+
+.quick-actions {
+    display: flex;
+    gap: 8px
+}
+
+.quick-actions button {
+    width: 45px;
+    height: 45px;
+    border: 0;
+    border-radius: 13px;
+    background: #fff0d7;
+    color: #ec6500;
+    font-size: 20px;
+    cursor: pointer
+}
+
+.quick-actions button.active {
+    background: #ffead0;
+    color: #e74c00
+}
+
+.tabs {
+    display: flex;
+    justify-content: space-between;
+    gap: 4px;
+    border-bottom: 1px solid var(--line);
+    margin-top: 30px
+}
+
+.tab {
+    border: 0;
+    background: none;
+    padding: 14px 8px 12px;
+    color: #737b89;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap
+}
+
+.tab.active {
+    color: #e85d0b;
+    border-color: #e85d0b
+}
+
+.tab-content {
+    background: #fffaf0;
+    border-radius: 14px;
+    margin-top: 22px;
+    padding: 16px 22px;
+    min-height: 260px;
+    max-height: 300px;
+    overflow: auto
+}
+
+.ingredient {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0;
+    color: #505968;
+    font-size: 14px
+}
+
+.number {
+    width: 23px;
+    height: 23px;
+    border-radius: 50%;
+    background: #f47708;
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0
+}
+
+.instruction {
+    display: flex;
+    gap: 12px;
+    padding: 11px 0;
+    color: #505968;
+    font-size: 14px;
+    line-height: 1.5
+}
+
+.instruction .number {
+    width: 26px;
+    height: 26px
+}
+
+.nutrition-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px
+}
+
+.nutrition-item {
+    background: #fff;
+    border-radius: 10px;
+    padding: 13px
+}
+
+.nutrition-item b {
+    display: block;
+    font-size: 18px
+}
+
+.nutrition-item span {
+    font-size: 12px;
+    color: var(--muted)
+}
+
+.tip {
+    padding: 14px;
+    background: #fff;
+    border-radius: 11px;
+    margin-bottom: 10px;
+    color: #505968;
+    font-size: 14px;
+    line-height: 1.5
+}
+
+.bottom-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 22px;
+    flex-wrap: wrap
+}
+
+.primary {
+    border: 0;
+    border-radius: 12px;
+    padding: 14px 20px;
+    color: #fff;
+    font-weight: 700;
+    background: linear-gradient(100deg, #f47a09, #f43f46);
+    cursor: pointer;
+    box-shadow: 0 5px 13px #f45c2430
+}
+
+.secondary {
+    border: 1px solid #f2d9bd;
+    background: #fffaf3;
+    color: #9a4b13;
+    border-radius: 12px;
+    padding: 13px 17px;
+    font-weight: 700;
+    cursor: pointer
+}
+
+.toast {
+    position: fixed;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #172033;
+    color: #fff;
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-size: 13px;
+    opacity: 0;
+    pointer-events: none;
+    transition: .25s;
+    z-index: 10
+}
+
+.toast.show {
+    opacity: 1
+}
+
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: #10182888;
+    display: none;
+    place-items: center;
+    padding: 18px;
+    z-index: 9
+}
+
+.modal-backdrop.show {
+    display: grid
+}
+
+.modal {
+    background: #fff;
+    border-radius: 18px;
+    padding: 24px;
+    width: min(430px, 100%);
+    box-shadow: 0 20px 60px #0003
+}
+
+.modal h3 {
+    margin: 0 0 15px
+}
+
+.modal input,
+.modal select,
+.modal textarea {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #ddd;
+    border-radius: 9px;
+    margin: 6px 0 12px;
+    font: inherit
+}
+
+.modal label {
+    font-size: 12px;
+    color: #667085;
+    font-weight: 700
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 8px
+}
+
+.side-panel {
+    position: fixed;
+    right: 0;
+    top: 0;
+    height: 100vh;
+    width: min(360px, 90vw);
+    background: #fff;
+    z-index: 8;
+    box-shadow: -12px 0 40px #0002;
+    padding: 25px;
+    transform: translateX(110%);
+    transition: .25s;
+    overflow: auto
+}
+
+.side-panel.open {
+    transform: translateX(0)
+}
+
+.side-panel h3 {
+    margin-top: 4px
+}
+
+.history-item {
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+    color: #4b5563;
+    font-size: 14px
+}
+
+@media(max-width:800px) {
+    .recipe-card {
+        grid-template-columns: 1fr
+    }
+
+    .photo-panel {
+        min-height: 340px
+    }
+
+    .details {
+        padding: 25px 20px
+    }
+
+    .title-row h2 {
+        font-size: 28px
+    }
+
+    .tabs {
+        overflow-x: auto
+    }
+
+    .tab {
+        padding-inline: 10px
+    }
+
+    .brand h1 {
+        font-size: 17px
+    }
+
+    header {
+        padding: 0 16px
+    }
+
+    main {
+        margin: 18px auto;
+        padding: 0 12px
+    }
+}

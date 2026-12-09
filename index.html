@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What's For Dinner?</title>
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+<header>
+  <div class="brand"><div class="logo">♨</div><div><h1>What's For Dinner</h1><p>Your daily meal inspiration</p></div></div>
+  <div class="header-actions">
+    <button class="icon-btn" title="Favorites" >▮</button>
+    <button class="icon-btn" title="History" ">◴</button>
+    <button class="icon-btn" title="Add recipe" ">⚙</button>
+  </div>
+</header>
+<main>
+  <section class="recipe-card">
+    <div class="photo-panel">
+      <img id="mealImage" src="" alt="Recipe photo">
+      <div class="rating"><b>★</b><strong id="rating">4.8</strong> <span id="reviews" style="color:#7b8290">(120 reviews)</span></div>
+      <div class="stats">
+        <div><span class="stat-icon">◷</span><span class="stat-label">Prep Time</span><strong id="prepTime">15 min</strong></div>
+        <div><span class="stat-icon" style="color:#ef4444">♨</span><span class="stat-label">Cook Time</span><strong id="cookTime">20 min</strong></div>
+        <div><span class="stat-icon" style="color:#3985e8">♟</span><span class="stat-label">Servings</span><strong id="servings">2 people</strong></div>
+      </div>
+    </div>
+    <div class="details">
+      <div class="tags"><span class="tag" id="difficulty">Easy</span><span class="tag blue" id="category">Asian</span></div>
+      <div class="title-row">
+        <div><h2 id="mealName">Chicken Stir-Fry</h2><p class="description" id="description">Quick and healthy stir-fry with colorful vegetables</p></div>
+        <div class="quick-actions"><button id="favoriteBtn" title="Add to favorites" >▮</button><button title="Share recipe" >•</button></div>
+      </div>
+      <nav class="tabs">
+        <button class="tab active" data-tab="ingredients" onclick="switchTab('ingredients')">☷ Ingredients</button>
+        <button class="tab" data-tab="instructions" onclick="switchTab('instructions')">▤ Instructions</button>
+        <button class="tab" data-tab="nutrition" onclick="switchTab('nutrition')">◉ Nutrition</button>
+        <button class="tab" data-tab="tips" onclick="switchTab('tips')">♙ Chef's Tips</button>
+      </nav>
+      <div class="tab-content" id="tabContent"></div>
+      <div class="bottom-actions">
+        <button class="primary" onclick="randomMeal()">⟳ Try Another Recipe</button>
+      </div>
+    </div>
+  </section>
+</main>
+<div class="toast" id="toast"></div>
+<div class="modal-backdrop" id="addModal"><div class="modal">
+  <h3>Add a new recipe</h3>
+  <label>Recipe name</label><input id="newName" placeholder="e.g. Vegetable pasta">
+  <label>Category</label><select id="newCategory"><option>Breakfast</option><option>Lunch</option><option>Dinner</option></select>
+  <label>Difficulty</label><select id="newDifficulty"><option>Easy</option><option>Medium</option><option>Hard</option></select>
+  <label>Prep time (minutes)</label><input id="newTime" type="number" min="1" value="15">
+  <label>Ingredients (separate with commas)</label><textarea id="newIngredients" rows="2" placeholder="Pasta, tomato, cheese"></textarea>
+  <div class="modal-actions"><button class="secondary" onclick="closeAddModal()">Cancel</button><button class="primary" onclick="addRecipe()">Add recipe</button></div>
+</div></div>
+<aside class="side-panel" id="historyPanel"><button class="icon-btn" onclick="toggleHistory()">✕</button><h3>Recently viewed</h3><div id="historyList"></div></aside>
+<script src="script.js"></script>
+</body>
+</html>
